@@ -140,17 +140,29 @@ class Client
         string $status,
         ?string $statusInfo,
         ?string $link,
-        AccessToken $accessToken
+        AccessToken $accessToken,
+        ?string $partnerListingId = null,
+        ?string $partnerAgencyId = null
     ): void {
+        $content = [
+            'status' => $status,
+            'status_info' => $statusInfo,
+            'link'   => $link,
+        ];
+
+        if ($partnerListingId !== null) {
+            $content['partner_listing_id'] = $partnerListingId;
+        }
+
+        if ($partnerAgencyId !== null) {
+            $content['partner_agency_id'] = $partnerAgencyId;
+        }
+
         $response = $this->sendPutCall(
             '/api/brokers/' . $brokerId . '/real-estate/properties/' . $propertyId . '/publication',
             $this->getAuthorizationHeader($accessToken->getAccessToken()),
             [],
-            [
-                'status' => $status,
-                'status_info' => $statusInfo,
-                'link'   => $link,
-            ]
+            $content
         );
 
         $this->responseEvaluator->evaluateResponse($response);
