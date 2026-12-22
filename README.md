@@ -81,6 +81,25 @@ Note:
 - brokerId is the sub-domain of the broker's MaxImmo URL. This Broker ID will be provided in the list of available brokers discussed earlier.
 - propertyId is the Max-immo property id. This Property ID will be provided in the list of available Real Estate discussed earlier. 
 
+### Update property publication for Broker
+
+```php
+$miepClient->updatePropertyPublicationForBroker(
+    'brokerId',
+    1,
+    PublicationStatus::CREATED,
+    null,
+    'https://www.example.com/listing/1',
+    'partnerListingId',
+    'partnerAgencyId'
+);
+```
+
+Note:
+
+- The fourth argument is optional information about the status, for example why a publication failed.
+- partnerListingId and partnerAgencyId are optional: the ids of the listing and the agency in your own system. They are only sent when they are provided.
+
 ### Get project for broker
 
 ```php

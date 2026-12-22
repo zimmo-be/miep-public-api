@@ -165,6 +165,47 @@ class MiepClientTest extends TestCase
     }
 
     /**
+     * UpdatePropertyPublicationForBroker
+     */
+    public function testUpdatePropertyPublicationForBrokerPassesPartnerIdsToClient(): void
+    {
+        $this->client->expects($this->once())->method('getAccessToken')->willReturn($this->accessToken);
+        $this->client
+            ->expects($this->once())
+            ->method('updatePropertyPublicationForBroker')
+            ->with('brokerId', 1, 'CREATED', 'info', 'https://link', $this->accessToken, 'listing-id', 'agency-id');
+
+        $this->miepClient->updatePropertyPublicationForBroker('brokerId', 1, 'CREATED', 'info', 'https://link', 'listing-id', 'agency-id');
+    }
+
+    public function testUpdatePropertyPublicationForBrokerPassesNullWhenPartnerIdsAreOmitted(): void
+    {
+        $this->client->expects($this->once())->method('getAccessToken')->willReturn($this->accessToken);
+        $this->client
+            ->expects($this->once())
+            ->method('updatePropertyPublicationForBroker')
+            ->with('brokerId', 1, 'CREATED', 'info', 'https://link', $this->accessToken, null, null);
+
+        $this->miepClient->updatePropertyPublicationForBroker('brokerId', 1, 'CREATED', 'info', 'https://link');
+    }
+
+    public function testUpdatePropertyPublicationForBrokerPassesPartnerIdsAgainWhenFirstCallThrowsUnauthorizedException(): void
+    {
+        $this->expectException(Unauthorized::class);
+        $this->client
+            ->expects($this->exactly(2))
+            ->method('updatePropertyPublicationForBroker')
+            ->with('brokerId', 1, 'CREATED', 'info', 'https://link', $this->accessToken, 'listing-id', 'agency-id')
+            ->willThrowException(new Unauthorized());
+        $this->client
+            ->expects($this->exactly(2))
+            ->method('getAccessToken')
+            ->willReturn($this->accessToken);
+
+        $this->miepClient->updatePropertyPublicationForBroker('brokerId', 1, 'CREATED', 'info', 'https://link', 'listing-id', 'agency-id');
+    }
+
+    /**
      * GetProjectForBroker
      */
     public function testGetProjectForBrokerCallsClientGetProjectForBrokerOnceOnImmediateSuccess(): void

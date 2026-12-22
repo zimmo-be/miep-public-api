@@ -116,14 +116,21 @@ class MiepClient
         }
     }
 
-    public function updatePropertyPublicationForBroker(string $brokerId, int $propertyId, string $status, ?string $statusInfo, ?string $link): void
-    {
+    public function updatePropertyPublicationForBroker(
+        string $brokerId,
+        int $propertyId,
+        string $status,
+        ?string $statusInfo,
+        ?string $link,
+        ?string $partnerListingId = null,
+        ?string $partnerAgencyId = null
+    ): void {
         try {
-            $this->client->updatePropertyPublicationForBroker($brokerId, $propertyId, $status, $statusInfo, $link, $this->getAccessToken());
+            $this->client->updatePropertyPublicationForBroker($brokerId, $propertyId, $status, $statusInfo, $link, $this->getAccessToken(), $partnerListingId, $partnerAgencyId);
         } catch (Unauthorized $e) {
             $this->resetAccessToken();
 
-            $this->client->updatePropertyPublicationForBroker($brokerId, $propertyId, $status, $statusInfo, $link, $this->getAccessToken());
+            $this->client->updatePropertyPublicationForBroker($brokerId, $propertyId, $status, $statusInfo, $link, $this->getAccessToken(), $partnerListingId, $partnerAgencyId);
         }
     }
 
